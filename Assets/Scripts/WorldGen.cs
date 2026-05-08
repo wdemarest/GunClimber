@@ -18,6 +18,10 @@ public class WorldGen : MonoBehaviour
     public GameObject HealPickupPrefab;
     public GameObject ScrapPickupPrefab;
 
+
+    public GameObject TempDoors;
+
+
     public float WorldWidth = 100f;
     public float WorldHeight = 100f;
 
@@ -40,6 +44,9 @@ public class WorldGen : MonoBehaviour
     public float TerrainZOffsetMin = 1f;
     public float TerrainZOffsetMax = 4f;
     public float TerrainZScale = 16f;
+
+
+    public float CoroutineYieldTime = 0.015f;
 
 
     //curve
@@ -74,9 +81,9 @@ public class WorldGen : MonoBehaviour
 
     public void GenerateWorld()
     {
-
-        CleanUpWorld();
-
+        TempDoors.SetActive(true);
+        
+        
         gen = SetUpData().genPresets[levelNum];
 
         if (gen == null)
@@ -93,18 +100,46 @@ public class WorldGen : MonoBehaviour
         noiseOffset = Random.Range(10000f, 100000f);
 
 
+        StartCoroutine(CleanUpWorld());
+
+
+        return;
+
+    }
+
+
+    IEnumerator PlaceAllTheStuff()
+    {
+        Debug.Log($"Placing all the stuff...");
+
+        float frameTimeLimit = CoroutineYieldTime;
+        float frameStartTime = Time.realtimeSinceStartup;
+        
+
         float worldArea = WorldWidth * WorldHeight;
 
-        int terrainToPlace = Mathf.RoundToInt(worldArea * gen.TerrainDensity);
 
+        int terrainToPlace = Mathf.RoundToInt(worldArea * gen.TerrainDensity);
         for (int i = 0; i < terrainToPlace; i++)
         {
             PlaceTerrain();
+            
+            if (Time.realtimeSinceStartup - frameStartTime > frameTimeLimit)
+            {
+                yield return null;
+                frameStartTime = Time.realtimeSinceStartup;
+            }
         }
 
+        
         for (int i = 0; i < 1000; i++)
         {
             PlaceBgBlock();
+            if (Time.realtimeSinceStartup - frameStartTime > frameTimeLimit)
+            {
+                yield return null;
+                frameStartTime = Time.realtimeSinceStartup;
+            }
         }
 
 
@@ -113,6 +148,11 @@ public class WorldGen : MonoBehaviour
         for (int i = 0; i < enemiesToPlace; i++)
         {
             PlaceEnemy("boost");
+            if (Time.realtimeSinceStartup - frameStartTime > frameTimeLimit)
+            {
+                yield return null;
+                frameStartTime = Time.realtimeSinceStartup;
+            }
         }
 
         
@@ -120,6 +160,11 @@ public class WorldGen : MonoBehaviour
             for (int i = 0; i < 30; i++)
             {
                 PlaceEnemy("voidSphere");
+                if (Time.realtimeSinceStartup - frameStartTime > frameTimeLimit)
+                {
+                    yield return null;
+                    frameStartTime = Time.realtimeSinceStartup;
+                }
             }
         }
 
@@ -130,10 +175,59 @@ public class WorldGen : MonoBehaviour
             string type = "scrap";
 
             PlacePickup(type);
+            if (Time.realtimeSinceStartup - frameStartTime > frameTimeLimit)
+            {
+                yield return null;
+                frameStartTime = Time.realtimeSinceStartup;
+            }
+        }
+
+        Debug.Log($"Finished placing all the stuff.");
+        TempDoors.SetActive(false);
+    }
+
+    IEnumerator CleanUpWorld()
+    {
+        float frameTimeLimit = CoroutineYieldTime;
+        float frameStartTime = Time.realtimeSinceStartup;
+        
+        //destroy all terrains
+        foreach (GameObject obj in GameObject.FindGameObjectsWithTag("Terrain"))
+        {
+            Destroy(obj);
+            if (Time.realtimeSinceStartup - frameStartTime > frameTimeLimit)
+            {
+                yield return null;
+                frameStartTime = Time.realtimeSinceStartup;
+            }
+        }
+
+        //destroy all enemies
+        foreach (GameObject obj in GameObject.FindGameObjectsWithTag("Enemy"))
+        {
+            Destroy(obj);
+            if (Time.realtimeSinceStartup - frameStartTime > frameTimeLimit)
+            {
+                yield return null;
+                frameStartTime = Time.realtimeSinceStartup;
+            }
+        }
+
+        //destroy all pickups
+        foreach (GameObject obj in GameObject.FindGameObjectsWithTag("Pickup"))
+        {
+            Destroy(obj);
+            if (Time.realtimeSinceStartup - frameStartTime > frameTimeLimit)
+            {
+                yield return null;
+                frameStartTime = Time.realtimeSinceStartup;
+            }
         }
 
 
+        StartCoroutine(PlaceAllTheStuff());
     }
+
 
 
     public void CompleteLevel()
@@ -150,10 +244,12 @@ public class WorldGen : MonoBehaviour
         string filename = "data.json";
         string dataPath = System.IO.Path.Combine(Application.dataPath, filename);
 
+        //Debug.Log($"Looking for data.json at: {Application.dataPath}");
+
         if (!System.IO.File.Exists(dataPath))
         {
             System.IO.File.WriteAllText(dataPath, dataJson.text);
-            Debug.Log($"Created persistent data.json at: {dataPath}");
+            //Debug.Log($"Created persistent data.json at: {dataPath}");
         }
 
         string dataString = System.IO.File.ReadAllText(dataPath);
@@ -161,26 +257,6 @@ public class WorldGen : MonoBehaviour
         return JsonUtility.FromJson<Data>(dataString);
     }
 
-    void CleanUpWorld()
-    {
-        //destroy all terrains
-        foreach (GameObject obj in GameObject.FindGameObjectsWithTag("Terrain"))
-        {
-            Destroy(obj);
-        }
-
-        //destroy all enemies
-        foreach (GameObject obj in GameObject.FindGameObjectsWithTag("Enemy"))
-        {
-            Destroy(obj);
-        }
-
-        //destroy all pickups
-        foreach (GameObject obj in GameObject.FindGameObjectsWithTag("Pickup"))
-        {
-            Destroy(obj);
-        }
-    }
 
     void PlaceTerrain()
     {

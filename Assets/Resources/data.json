@@ -1,0 +1,123 @@
+{
+    "genPresets": [
+
+        {
+            "Name": "TestEasy",
+            "TerrainDensity": 0.05,
+            "NoiseThreshold": 0.7,
+            "NoiseScaleA": 1,
+            "NoiseScaleBX": 15,
+            "NoiseScaleBY": 10,
+
+            "TerSizeMin": 3,
+            "TerSizeMax": 5,
+
+            "BoostDensity": 0.0005,
+
+            "RotCurve": "easy"
+        },
+
+
+        {
+            "Name": "Default",
+            "TerrainDensity": 0.05,
+            "NoiseThreshold": 0.55,
+            "NoiseScaleA": 10,
+            "NoiseScaleBX": 40,
+            "NoiseScaleBY": 40,
+
+            "TerSizeMin": 4,
+            "TerSizeMax": 4.2,
+
+            "BoostDensity": 0.002,
+
+            "RotCurve": "default",
+            "PlaceVoidSpheres": true
+        },
+
+
+        {
+            "Name": "Ice",
+            "TerrainDensity": 0.005,
+            "NoiseThreshold": 0.55,
+            "NoiseScaleA": 20,
+            "NoiseScaleBX": 20,
+            "NoiseScaleBY": 300,
+            
+            "TerSizeMin": 6,
+            "TerSizeMax": 12,
+
+            "BoostDensity": 0.002,
+
+            "RotCurve": "icy"
+        },
+
+
+        {
+            "Name": "Layers",
+            "TerrainDensity": 0.01,
+            "NoiseThreshold": 0.55,
+            "NoiseScaleA": 5,
+            "NoiseScaleBX": 300,
+            "NoiseScaleBY": 40,
+            
+            "TerSizeMin": 4,
+            "TerSizeMax": 4.2,
+
+            "BoostDensity": 0.002,
+
+            "RotCurve": "icy"
+        },
+
+
+        {
+            "Name": "END OF CAMPAIGN",
+            "TerrainDensity": 0.0001,
+            "NoiseThreshold": 0.6,
+            "NoiseScaleA": 10,
+            "NoiseScaleBX": 20,
+            "NoiseScaleBY": 20,
+
+            "TerSizeMin": 4,
+            "TerSizeMax": 8,
+
+            "BoostDensity": 0.0005,
+
+            "RotCurve": "easy"
+        },
+
+
+
+        {
+            "Name": "Easy",
+            "TerrainDensity": 0.05,
+            "NoiseThreshold": 0.6,
+            "NoiseScaleA": 10,
+            "NoiseScaleBX": 20,
+            "NoiseScaleBY": 20,
+
+            "TerSizeMin": 4,
+            "TerSizeMax": 8,
+
+            "BoostDensity": 0.0005,
+
+            "RotCurve": "easy"
+        },
+
+        {
+            "Name": "SparseIce",
+            "TerrainDensity": 0.005,
+            "NoiseThreshold": 0.7,
+            "NoiseScaleA": 1,
+            "NoiseScaleBX": 15,
+            "NoiseScaleBY": 10,
+
+            "TerSizeMin": 3,
+            "TerSizeMax": 5,
+
+            "BoostDensity": 0.0005
+        }
+
+
+    ]
+}

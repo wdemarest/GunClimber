@@ -22,6 +22,9 @@ public class Gun : MonoBehaviour
     public GameObject BulletLinePrefab;
     Player player;
 
+    public AudioSource fireAudioSource;
+    public AudioSource reloadAudioSource;
+
     public float Angle
     {
         get
@@ -68,9 +71,12 @@ public class Gun : MonoBehaviour
         bool overheated = player.heat > 1f;
 
         //sfx
-        GetComponent<AudioSource>().pitch = overheated ? 0.5f : 1f;
-        GetComponent<AudioSource>().pitch -= Random.value * 0.2f;
-        GetComponent<AudioSource>().Play();
+        //fireAudioSource.pitch = overheated ? 0.5f : 1f;
+        //fireAudioSource.pitch -= Random.value * 0.2f;
+
+        fireAudioSource.pitch = 0.75f + (player.heat * 0.5f);
+        fireAudioSource.pitch = overheated ? 0.5f : fireAudioSource.pitch;
+        fireAudioSource.Play();
 
         loadedAmmo -= 1f;
 

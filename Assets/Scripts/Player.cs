@@ -7,6 +7,7 @@ public class Player : MonoBehaviour
     public TMPro.TextMeshProUGUI AmmoLoadedText;
     public TMPro.TextMeshProUGUI AmmoReserveText;
     public TMPro.TextMeshProUGUI DistanceText;
+    public TMPro.TextMeshProUGUI LevelNumText;
     public TMPro.TextMeshProUGUI ScrapText;
     public GameObject DeathText;
 
@@ -118,6 +119,7 @@ public class Player : MonoBehaviour
         }
 
         DistanceText.text = Mathf.Ceil(transform.position.y)+ "m / " + Mathf.Ceil(exitY) + "m";
+        LevelNumText.text = "Level " + (worldGen.levelNum + 1);
 
         if (Input.GetMouseButtonDown(0)) // Left mouse button
         {
@@ -148,7 +150,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (Input.GetMouseButtonDown(4) || Input.GetKeyDown(KeyCode.E))
+        if (Input.GetMouseButtonDown(4) || Input.GetMouseButtonDown(3) || Input.GetMouseButtonDown(2) || Input.GetKeyDown(KeyCode.E))
         {
             
             if(energized)
@@ -182,11 +184,11 @@ public class Player : MonoBehaviour
             }
         }*/
 
-        if (transform.position.y >= exitY + 7f)
+        if (transform.position.y >= exitY + 10f)
         {
-            health = maxHealth;
+            health = health/2 + maxHealth/2;
 
-            transform.position = new Vector3(transform.position.x, -10, 0);
+            transform.position = new Vector3(transform.position.x, transform.position.y-520, 0);
 
             GameObject.Find("GameManager").GetComponent<WorldGen>().CompleteLevel();
         }
@@ -345,7 +347,7 @@ public class Player : MonoBehaviour
     }
 
     //on trigger enter
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerStay2D(Collider2D other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Pickup"))
         {

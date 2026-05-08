@@ -34,7 +34,6 @@ public class VoidSphere : MonoBehaviour
             Vector3 direction = (transform.position - player.transform.position).normalized;
             //player.GetComponent<Rigidbody2D>().AddForce(direction * gravityStrength / Mathf.Pow(Vector3.Distance(transform.position, player.transform.position) / gravityRange, 2) * Time.deltaTime);
             player.GetComponent<Rigidbody2D>().AddForce(direction * gravityStrength * Time.deltaTime);
-            Debug.Log("Sucking player in with force " + direction * gravityStrength * Time.deltaTime);
         }
     }
 }
